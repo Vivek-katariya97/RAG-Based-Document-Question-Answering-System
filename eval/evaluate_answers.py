@@ -11,7 +11,7 @@ measures both sides:
 It compares the grounded pipeline with a naive baseline prompt that just says
 "answer the question using the context". Needs GROQ_API_KEY.
 
-    python -m eval.evaluate_answers --docs 500 --questions 100
+    python -m eval.evaluate_answers --docs 500 --questions 60
 """
 
 import argparse
@@ -74,11 +74,34 @@ def is_refusal(text: str) -> bool:
     return any(m in text for m in REFUSAL_MARKERS)
 
 
+def write_report(stats, n_questions, n_docs, settings, skipped, final=False):
+    done = stats["naive"]["answerable"] + stats["naive"]["unanswerable"]
+    lines = [
+        f"## Answers: {done} SQuAD v2 questions ({stats['naive']['answerable']} answerable, "
+        f"{stats['naive']['unanswerable']} unanswerable) over {n_docs} passages"
+        + ("" if final else f" (partial: {done}/{n_questions})"),
+        "",
+        f"LLM: `{settings.llm_model}` · chunk {settings.chunk_size}/{settings.chunk_overlap} · "
+        f"top-k {settings.top_k} · min relevance {settings.min_relevance}"
+        + (f" · {skipped} questions skipped after API errors" if skipped else ""),
+        "",
+        "| Prompt | Answer accuracy | Correct refusals | Hallucination rate |",
+        "|---|---|---|---|",
+    ]
+    for name, s in stats.items():
+        acc = s["correct"] / max(s["answerable"], 1)
+        ref = s["refused"] / max(s["unanswerable"], 1)
+        lines.append(f"| {name} | {acc:.1%} | {ref:.1%} | {1 - ref:.1%} |")
+    (OUT_DIR / "answer_results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (OUT_DIR / "answer_results.json").write_text(json.dumps(stats, indent=2))
+    print("\n".join(lines), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--docs", type=int, default=500)
-    parser.add_argument("--questions", type=int, default=100)
-    parser.add_argument("--delay", type=float, default=2.5, help="seconds between calls (free-tier rate limit)")
+    parser.add_argument("--questions", type=int, default=60)
+    parser.add_argument("--delay", type=float, default=4.0, help="seconds between calls (free-tier rate limit)")
     args = parser.parse_args()
 
     settings = Settings()
@@ -113,27 +136,12 @@ def main():
             else:
                 s["unanswerable"] += 1
                 s["refused"] += is_refusal(text)
-        print(f"{i}/{len(sample)}", end="\r")
+        print(f"{i}/{len(sample)} done", flush=True)
+        if i % 10 == 0:
+            write_report(stats, len(sample), len(docs), settings, skipped)
         time.sleep(args.delay)
 
-    lines = [
-        f"## Answers: {len(sample)} SQuAD v2 questions ({stats['naive']['answerable']} answerable, "
-        f"{stats['naive']['unanswerable']} unanswerable) over {len(docs)} passages",
-        "",
-        f"LLM: `{settings.llm_model}` · chunk {settings.chunk_size}/{settings.chunk_overlap} · "
-        f"top-k {settings.top_k} · min relevance {settings.min_relevance}"
-        + (f" · {skipped} questions skipped after API errors" if skipped else ""),
-        "",
-        "| Prompt | Answer accuracy | Correct refusals | Hallucination rate |",
-        "|---|---|---|---|",
-    ]
-    for name, s in stats.items():
-        acc = s["correct"] / max(s["answerable"], 1)
-        ref = s["refused"] / max(s["unanswerable"], 1)
-        lines.append(f"| {name} | {acc:.1%} | {ref:.1%} | {1 - ref:.1%} |")
-    (OUT_DIR / "answer_results.md").write_text("\n".join(lines) + "\n")
-    (OUT_DIR / "answer_results.json").write_text(json.dumps(stats, indent=2))
-    print("\n".join(lines))
+    write_report(stats, len(sample), len(docs), settings, skipped, final=True)
 
 
 if __name__ == "__main__":

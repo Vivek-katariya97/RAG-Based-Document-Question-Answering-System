@@ -10,7 +10,7 @@ on:
         default: "500"
       questions:
         description: Questions for the answer eval
-        default: "100"
+        default: "60"
 
 jobs:
   eval:

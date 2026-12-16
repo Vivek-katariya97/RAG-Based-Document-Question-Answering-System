@@ -49,7 +49,7 @@ Reproduce with:
 
 ```bash
 python -m eval.evaluate_retrieval --docs 500                   # no API key needed
-python -m eval.evaluate_answers --docs 500 --questions 100     # needs GROQ_API_KEY
+python -m eval.evaluate_answers --docs 500 --questions 60      # needs GROQ_API_KEY
 ```
 
 Or run the **Evaluation** workflow from the Actions tab.

@@ -116,7 +116,7 @@ def main():
             f"| {r['chunk_size']} / {r['chunk_overlap']} | {r['chunks']} | {r['answer_hit@1']:.1%} | "
             f"{r['answer_hit@3']:.1%} | {r['answer_hit@5']:.1%} | {r['mrr']:.3f} | {r['context_chars@3']} |"
         )
-    (OUT_DIR / "retrieval_results.md").write_text("\n".join(lines) + "\n")
+    (OUT_DIR / "retrieval_results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 
