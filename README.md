@@ -17,7 +17,7 @@ Upload PDFs or text files and chat with them. Answers come only from your docume
 flowchart LR
     subgraph Indexing
         A[PDF / TXT / MD] --> B[Extract text<br/>per page]
-        B --> C[Recursive chunking<br/>500 chars, 75 overlap]
+        B --> C[Recursive chunking<br/>300 chars, 45 overlap]
         C --> D[Embeddings<br/>all-MiniLM-L6-v2]
         D --> E[(FAISS<br/>IndexFlatIP)]
     end
@@ -56,7 +56,7 @@ Or run the **Evaluation** workflow from the Actions tab.
 
 ## Tech stack
 - **RAG:** LangChain, FAISS, sentence-transformers (`all-MiniLM-L6-v2`), pypdf
-- **LLM:** Groq (`llama-3.1-8b-instant`), switchable with `LLM_MODEL`
+- **LLM:** Groq (`openai/gpt-oss-20b`), switchable with `LLM_MODEL`
 - **UI:** Streamlit chat interface
 - **Quality:** pytest, Ruff, GitHub Actions CI, a reproducible evaluation workflow, Docker
 
@@ -92,11 +92,11 @@ All settings have sensible defaults and can be changed with environment variable
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `CHUNK_SIZE` | 500 | Characters per chunk |
-| `CHUNK_OVERLAP` | 75 | Characters shared between neighbouring chunks |
+| `CHUNK_SIZE` | 300 | Characters per chunk |
+| `CHUNK_OVERLAP` | 45 | Characters shared between neighbouring chunks |
 | `TOP_K` | 4 | Chunks retrieved per question |
 | `MIN_RELEVANCE` | 0.3 | Minimum cosine similarity for a chunk to be used |
-| `LLM_MODEL` | `llama-3.1-8b-instant` | Groq model |
+| `LLM_MODEL` | `openai/gpt-oss-20b` | Groq model |
 | `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embedding model |
 
 ## Tests

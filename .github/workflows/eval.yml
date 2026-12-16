@@ -33,6 +33,7 @@ jobs:
         if: env.GROQ_API_KEY != ''
         run: python -m eval.evaluate_answers --docs ${{ inputs.docs }} --questions ${{ inputs.questions }}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: eval-results
           path: eval/*_results.*

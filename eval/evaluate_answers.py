@@ -59,6 +59,16 @@ def load_squad_v2(n_docs: int, n_questions: int, seed: int = 0):
     return docs, sample
 
 
+def with_retry(fn, attempts: int = 3, wait: float = 20.0):
+    for attempt in range(attempts):
+        try:
+            return fn()
+        except Exception:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(wait)
+
+
 def is_refusal(text: str) -> bool:
     text = text.lower()
     return any(m in text for m in REFUSAL_MARKERS)
@@ -81,14 +91,20 @@ def main():
     naive_retriever = RAGPipeline(store, llm, top_k=settings.top_k, min_relevance=-1.0)
     naive_chain = NAIVE_PROMPT | llm | StrOutputParser()
 
+    skipped = 0
     stats = {name: {"answerable": 0, "correct": 0, "unanswerable": 0, "refused": 0} for name in ["naive", "grounded"]}
     for i, row in enumerate(sample, 1):
         gold = [a.lower() for a in row["answers"]["text"]]
         context = format_context(naive_retriever.retrieve(row["question"]))
-        outputs = {
-            "naive": naive_chain.invoke({"context": context, "question": row["question"]}),
-            "grounded": grounded.ask(row["question"]).answer,
-        }
+        try:
+            outputs = with_retry(lambda: {
+                "naive": naive_chain.invoke({"context": context, "question": row["question"]}),
+                "grounded": grounded.ask(row["question"]).answer,
+            })
+        except Exception as e:  # one failed API call should not sink the whole run
+            print(f"\nSkipping question {i}: {e}")
+            skipped += 1
+            continue
         for name, text in outputs.items():
             s = stats[name]
             if gold:
@@ -105,7 +121,8 @@ def main():
         f"{stats['naive']['unanswerable']} unanswerable) over {len(docs)} passages",
         "",
         f"LLM: `{settings.llm_model}` · chunk {settings.chunk_size}/{settings.chunk_overlap} · "
-        f"top-k {settings.top_k} · min relevance {settings.min_relevance}",
+        f"top-k {settings.top_k} · min relevance {settings.min_relevance}"
+        + (f" · {skipped} questions skipped after API errors" if skipped else ""),
         "",
         "| Prompt | Answer accuracy | Correct refusals | Hallucination rate |",
         "|---|---|---|---|",
