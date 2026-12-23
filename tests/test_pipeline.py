@@ -40,6 +40,11 @@ def test_marks_llm_refusal(embeddings, sample_docs):
     assert result.sources == []
 
 
+def test_detects_refusal_with_curly_apostrophe(embeddings, sample_docs):
+    rag = make_pipeline(embeddings, sample_docs, [NO_ANSWER.replace("'", "\u2019")])
+    assert rag.ask("When was Python created?").refused
+
+
 def test_follow_up_question_is_condensed(embeddings, sample_docs):
     rag = make_pipeline(
         embeddings,

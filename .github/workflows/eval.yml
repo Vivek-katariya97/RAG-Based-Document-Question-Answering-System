@@ -1,7 +1,7 @@
 name: Evaluation
 
-# Run manually from the Actions tab. Retrieval eval needs no secrets.
-# Add a GROQ_API_KEY repository secret to also run the answer eval.
+# Run manually from the Actions tab. The retrieval eval needs no secrets.
+# The answer eval needs a GROQ_API_KEY repository secret.
 on:
   workflow_dispatch:
     inputs:
@@ -9,15 +9,26 @@ on:
         description: Number of passages to index
         default: "500"
       questions:
-        description: Questions for the answer eval
-        default: "60"
+        description: Questions for the answer eval (up to 2 requests each)
+        default: "40"
 
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: retrieval
+            command: python -m eval.evaluate_retrieval --docs "$DOCS"
+          - name: answers
+            command: python -m eval.evaluate_answers --docs "$DOCS" --questions "$QUESTIONS"
+    name: ${{ matrix.name }}
     env:
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GROQ_API_KEY: ${{ matrix.name == 'answers' && secrets.GROQ_API_KEY || '' }}
+      DOCS: ${{ inputs.docs }}
+      QUESTIONS: ${{ inputs.questions }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,13 +38,9 @@ jobs:
           cache-dependency-path: requirements*.txt
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-dev.txt
-      - name: Retrieval eval
-        run: python -m eval.evaluate_retrieval --docs ${{ inputs.docs }}
-      - name: Answer eval
-        if: env.GROQ_API_KEY != ''
-        run: python -m eval.evaluate_answers --docs ${{ inputs.docs }} --questions ${{ inputs.questions }}
+      - run: ${{ matrix.command }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: eval-results
+          name: ${{ matrix.name }}-results
           path: eval/*_results.*

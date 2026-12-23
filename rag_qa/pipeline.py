@@ -56,6 +56,11 @@ class Answer:
     standalone_question: str = ""
 
 
+def is_no_answer(text: str) -> bool:
+    """True if the model gave the agreed refusal, with straight or curly apostrophes."""
+    return NO_ANSWER.lower().rstrip(".") in text.lower().replace("\u2019", "'")
+
+
 def format_context(sources: Sequence[Source]) -> str:
     blocks = []
     for i, s in enumerate(sources, start=1):
@@ -115,7 +120,7 @@ class RAGPipeline:
         text = self._answer_chain.invoke(
             {"context": format_context(sources), "question": standalone}
         ).strip()
-        refused = NO_ANSWER.lower().rstrip(".") in text.lower()
+        refused = is_no_answer(text)
         return Answer(
             answer=text,
             sources=[] if refused else sources,
