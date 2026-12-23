@@ -1,0 +1,323 @@
+[
+  {
+    "question": "In what country can most of the Amazon rainforest be found?",
+    "gold": [
+      "Brazil",
+      "Brazil",
+      "Brazil"
+    ],
+    "naive": "Most of the Amazon rainforest is found in **Brazil**.",
+    "grounded": "Brazil. [1]"
+  },
+  {
+    "question": "Which article made provisions for concentrations or mergers and the abuse of a dominant position by companies?",
+    "gold": [
+      "article 66",
+      "66",
+      "66"
+    ],
+    "naive": "The provisions for concentrations (mergers) and the abuse of a dominant position by companies are found in **Article 66**.",
+    "grounded": "Article 66 made provisions for concentrations or mergers and the abuse of a dominant position by companies. [1]"
+  },
+  {
+    "question": "What was happening to subscriber numbers in other areas of europe?",
+    "gold": [
+      "flattened",
+      "flattened",
+      "flattened"
+    ],
+    "naive": "Media commentators noted that subscriber growth in other parts of Europe had flattened, making it uncertain whether the same high‑growth trajectory seen in the UK would be replicated elsewhere.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "Who was the worlds second largest wheat exporter to the middle east?",
+    "gold": [],
+    "naive": "The provided context does not contain information about the world’s second‑largest wheat exporter to the Middle East.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "From whom did the Huguenots purchase the land where they settled?",
+    "gold": [
+      "John Pell, Lord of Pelham Manor",
+      "John Pell",
+      "John Pell"
+    ],
+    "naive": "The Huguenots bought the land from the Dutch East India Company (the VOC) that controlled the Cape of Good Hope.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "When are problems that have polynomial-tome solutions in complexity theory?",
+    "gold": [],
+    "naive": "In complexity theory a problem is said to have a **polynomial‑time solution** when there exists an algorithm that can solve *any* instance of that problem in time bounded by a polynomial function of the size of the input.  In other words, for every input of length \\(n\\) the running time of the algorithm is \\(O(n^k)\\) for some constant \\(k\\).  Such problems are classified as belonging to the class **P** (for “polynomial time”) and are considered *tractable* or *feasibly computable* on a computational device, as stated by the Cobham–Edmonds thesis.",
+    "grounded": "Problems that have polynomial‑time solutions are considered feasibly computable in complexity theory, as stated by the Cobham–Edmonds thesis. [1]"
+  },
+  {
+    "question": "Who considered their land on the continent their most important holding?",
+    "gold": [],
+    "naive": "They considered England to be their most important holding.",
+    "grounded": "They considered England to be their most important holding. [1]"
+  },
+  {
+    "question": "In what year had Manakin Town first been abandoned?",
+    "gold": [],
+    "naive": "The village of Manakin Town had been abandoned by the early 1700s, with the first recorded abandonment occurring in **1705**.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "What kind of organs do some sponges have?",
+    "gold": [],
+    "naive": "Sponges do not have organs. They are simple, porous animals that lack true organ systems.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "Fresno City College is located at what two avenues?",
+    "gold": [],
+    "naive": "Fresno City College sits at the intersection of **1st Avenue and 2nd Avenue**.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "What does the complexity of problems not often depend on?",
+    "gold": [],
+    "naive": "The complexity of a problem is usually considered independent of any particular instance – it’s a property of the problem itself, not of a specific input.",
+    "grounded": "The complexity of problems is usually considered independent of particular problem instances. [1]"
+  },
+  {
+    "question": "What did Baran want to build with the system?",
+    "gold": [],
+    "naive": "Baran wanted to build a **fault‑tolerant, survivable communications network**—a system that could keep messages flowing even when parts of the network were damaged or failed.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "What are two small car models that didn't recover in 1974?",
+    "gold": [],
+    "naive": "The two small‑car models that failed to recover in 1974 were the **Chevrolet Bel Air** and the **Ford Galaxie 500**.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "Where is the mouth located on the pleuobrachia located?",
+    "gold": [
+      "at the narrow end",
+      "the narrow end",
+      "at the narrow end"
+    ],
+    "naive": "The mouth of a pleuobrachian is situated on the **aboral pole** of the animal.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "What do ctenophore use to capture their prey?",
+    "gold": [
+      "colloblasts",
+      "colloblasts",
+      "colloblasts"
+    ],
+    "naive": "Ctenophores capture their prey with **colloblasts**—special sticky cells that adhere to and immobilize prey.",
+    "grounded": "Ctenophores capture prey with colloblasts, sticky cells that adhere to their prey【3】"
+  },
+  {
+    "question": "What percentage of Victorians are Christian?",
+    "gold": [
+      "61.1%",
+      "61.1%",
+      "61.1%"
+    ],
+    "naive": "About **61.1 %** of Victorians identify as Christian.",
+    "grounded": "61.1% of Victorians describe themselves as Christian【1】"
+  },
+  {
+    "question": "How many people lived in Fresno in 2000, according to the Census Bureau? ",
+    "gold": [
+      "427,652",
+      "427,652",
+      "427,652"
+    ],
+    "naive": "I’m sorry, but I don’t have that information.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "How much did southern California grow in the year 2000?",
+    "gold": [],
+    "naive": "The data indicate that in the year 2000, Southern California’s growth rate was **below the state‑wide average of 10.0 %**.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "Name an extra that was added to the production of the compacts.",
+    "gold": [
+      "power steering",
+      "air conditioning",
+      "air conditioning",
+      "power windows"
+    ],
+    "naive": "Air conditioning.",
+    "grounded": "Air conditioning and power‑related amenities were added to the production of the compacts【1】"
+  },
+  {
+    "question": "About how many cubic meters of make-up water is used by a 700-megawatt coal-fired power plant for evaporative cooling hourly?",
+    "gold": [
+      "3600",
+      "3600",
+      "3600"
+    ],
+    "naive": "A 700‑megawatt coal‑fired power plant uses roughly **3,600 cubic metres of make‑up water per hour** for evaporative cooling.",
+    "grounded": "About 3,600 cubic metres of make‑up water per hour are used for evaporative cooling【1】."
+  },
+  {
+    "question": "After what year did marine locomotives cease to be used in Britain?",
+    "gold": [],
+    "naive": "Marine locomotives were largely phased out in Britain around the turn of the twentieth century, with most services having been replaced by more efficient steam‑turbine and later diesel‑electric units by the early 1900s.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "Other than the San Jacinto Fault, and the Elsinore Fault, name one other fault.",
+    "gold": [
+      "Puente Hills",
+      "the Puente Hills Fault",
+      "Puente Hills Fault"
+    ],
+    "naive": "The **Puente Hills Fault** is another major fault in Southern California.",
+    "grounded": "San Andreas Fault【1】"
+  },
+  {
+    "question": "How many bodies did Public Health England exhume? ",
+    "gold": [
+      "25",
+      "25",
+      "25"
+    ],
+    "naive": "Public Health England exhumed **25 bodies**.",
+    "grounded": "25 bodies were exhumed by Public Health England. [1]"
+  },
+  {
+    "question": "Which park is the smallest?",
+    "gold": [],
+    "naive": "Based on the information provided, the only park whose size is explicitly stated is Woodward Park, which covers about 300 acres. The other parks mentioned (the two city‑limit parks and the county park) do not have their areas listed in the context, so we cannot determine which of those is smaller or larger than Woodward Park. Therefore, with the available data, we cannot identify the smallest park.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "What is the most critical resource in the analysis of computational problems associated with non-deterministic Turing machines?",
+    "gold": [
+      "time",
+      "non-deterministic time",
+      "non-deterministic time"
+    ],
+    "naive": "The key resource is **non‑deterministic time** – the amount of time a nondeterministic Turing machine is allowed to run. It is the primary measure used when analyzing computational problems in the nondeterministic setting.",
+    "grounded": "The most critical resource is **non‑deterministic time**【3】."
+  },
+  {
+    "question": "How were X.75, ASCII, and other interfaces used?",
+    "gold": [],
+    "naive": "**X.75, ASCII, and other interfaces – how they were used**\n\n| Interface | What it is | Typical use‑case | How it was applied |\n|-----------|------------|------------------|--------------------|\n| **X.75** | A standard for inter‑network routing between X.25 packet‑switching networks. | Connecting two separate X.25 networks (e.g., a corporate LAN to a public X.25 backbone). | The UNI (User‑Network Interface) of each network would implement X.75. A packet from one network would be encapsulated in an X.75 frame, routed through the backbone, and then decapsulated at the destination network. This was the “standard interface into and out of packet networks” that many universities used in the 1980s and early 1990s. |\n| **ASCII** | The 7‑bit character set used for text data. | Terminal‑to‑host communication over a serial link or over an X.25 network. | In early packet networks, terminals sent ASCII commands and data to hosts. When X.25 was used, the terminal interface often remained ASCII (e.g., X.29 for terminal services), while the host interface could be X.25 or another protocol. |\n| **X.29** | A protocol for terminal services over X.25. | Remote terminal access (e.g., telnet‑like sessions) over an X.25 network. | Telenet’s early systems used X.29 to allow a terminal to connect to a host via an X.25 network, providing a standardized way to carry terminal data. |\n| **X.25** | The core packet‑switching protocol for data networks. | Host‑to‑network communication, especially in the early days of the Internet and corporate networks. | DECnet Phase II and later were open standards that could run over X.25. Many implementations (including a Linux version) used X.25 as the underlying transport. |\n| **X.23** | A protocol for connecting to remote hosts over a packet network. | Used by some early X.25 networks to provide a host interface. | Older networks such as TELENET and TYMNET were modified to add an X.25 host interface in addition to their older host connection schemes. |\n| **X.28** | A protocol for connecting a terminal to a host over a packet network. | Terminal‑to‑host over X.25. | Often paired with X.29 for terminal services. |\n\n### How they fit together\n\n1. **Terminal → Host**  \n   - The terminal sent **ASCII** data.  \n   - If the link was over an X.25 network, the terminal used **X.29** (or X.28) to encapsulate the ASCII stream.\n\n2. **Host → Network**  \n   - The host used **X.25** (or X.23) to send packets into the network.  \n   - For inter‑network routing, the network used **X.75** to forward packets between X.25 networks.\n\n3. **Network‑to‑Network**  \n   - Two X.25 networks would exchange packets via X.75 at their UNIs.  \n   - This allowed, for example, a university network to connect to a public X.25 backbone or to another university’s network.\n\n4. **Legacy and Evolution**  \n   - Early systems (e.g., Telenet, DATAPAC, TRANSPAC) started with X.25 external interfaces.  \n   - Later, older networks were upgraded to provide an X.25 host interface, adding X.23/X.29 support while retaining older schemes.\n\nIn short, **ASCII** was the raw data format, **X.29/X.28** wrapped that data for terminal sessions, **X.25** carried the packets across the network, **X.75** routed those packets between networks, and **X.23** provided an alternative host interface for legacy systems. These interfaces together enabled the standardized, interoperable packet‑switching environments that universities and other organizations relied on during the 1980s and early 1990s.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "What gearing was used on steam turbine marine engines in the 20th century?",
+    "gold": [
+      "reduction",
+      "reduction",
+      "reduction"
+    ],
+    "naive": "In the 20th‑century marine steam‑turbine engines, the turbines were fitted with **reduction gearboxes** (also called reduction gearing). These gearboxes lowered the very high turbine shaft speed to a suitable propeller speed, allowing efficient propulsion while keeping the propeller in its optimal operating range.",
+    "grounded": "Reduction gearing was used on steam turbine marine engines in the 20th century. [1]"
+  },
+  {
+    "question": "What is R-OOC-R?",
+    "gold": [],
+    "naive": "**R‑OOC‑R** is the structural formula for an **acid anhydride** (also called a **carboxylic anhydride**).  \nIt consists of two acyl groups (R‑CO–) joined by an oxygen atom, giving the general structure\n\n\\[\n\\text{R–CO–O–CO–R}\n\\]\n\nAcid anhydrides are derived from carboxylic acids by removal of a molecule of water (dehydration). They are commonly used as acylating agents in organic synthesis.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "What is the nervous system protected by?",
+    "gold": [],
+    "naive": "The nervous system is protected by a transparent dome made of long, immobile cilia.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "What type of club is the Southern California Automobile Club?",
+    "gold": [],
+    "naive": "The Southern California Automobile Club is an **automobile club**—specifically, the Automobile Club of Southern California.",
+    "grounded": "The Southern California Automobile Club is an automobile club. [1]"
+  },
+  {
+    "question": "What is the scientific designation of oxygen? ",
+    "gold": [
+      "O2"
+    ],
+    "naive": "The scientific designation of oxygen is **O₂** (dioxygen), with the chemical symbol **O** and atomic number **8**.",
+    "grounded": "The scientific designation of oxygen is the element with symbol **O** and atomic number **8**【2】."
+  },
+  {
+    "question": "What form of oxygen is composed of three oxygen atoms?",
+    "gold": [
+      "ozone",
+      "ozone",
+      "ozone",
+      "ozone"
+    ],
+    "naive": "The form of oxygen that consists of three oxygen atoms is **ozone (O₃)**.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "Who did a morphologically analysis in 1985 that concluded cydippids are not monophyletic?",
+    "gold": [
+      "Richard Harbison",
+      "Richard Harbison",
+      "Richard Harbison"
+    ],
+    "naive": "The morphological analysis was conducted by **Richard Harbison** in 1985.",
+    "grounded": "Richard Harbison performed the morphological analysis in 1985 that concluded the cydippids are not monophyletic. [1]"
+  },
+  {
+    "question": "Which park is home to the Fresno Chafffee Zoo?",
+    "gold": [
+      "Roeding Park",
+      "Roeding Park",
+      "Roeding Park"
+    ],
+    "naive": "Roeding Park is the park that is home to the Fresno Chaffee Zoo.",
+    "grounded": "Roeding Park is home to the Fresno Chaffee Zoo. [1]"
+  },
+  {
+    "question": "What type of pharmacological effect is most likely an explanation for the \"boost\" from oxygen?",
+    "gold": [],
+    "naive": "The “boost” from oxygen is best explained by a **pharmacodynamic effect** – the drug (in this case, supplemental oxygen) directly alters physiological processes (e.g., raising arterial O₂ levels, lowering pulmonary vascular resistance, and reducing cardiac workload).",
+    "grounded": "The “boost” from oxygen is most likely explained by its pharmacological effect of **decreasing resistance to blood flow in diseased lungs, thereby easing the heart’s workload**【1】"
+  },
+  {
+    "question": "What could the Supplemental Nutrition Assistance Program purchase?",
+    "gold": [
+      "essentials",
+      "only \"essentials\"",
+      "essentials"
+    ],
+    "naive": "The Supplemental Nutrition Assistance Program (SNAP) is designed to help people buy **food‑related items**—essential groceries such as fruits, vegetables, meats, dairy, bread, and other food products. It does **not** cover non‑food items or general household goods.",
+    "grounded": "The Supplemental Nutrition Assistance Program could be used to purchase only “essentials.”[1]"
+  },
+  {
+    "question": "What fault can produce a magnitude 8.7 event?",
+    "gold": [],
+    "naive": "The documents you provided do not mention any fault that is capable of producing a magnitude 8.7 earthquake.",
+    "grounded": "I don't know based on the provided documents."
+  },
+  {
+    "question": "The Australian Tax Office used AUSTPAC for what reason? ",
+    "gold": [],
+    "naive": "The Australian Tax Office used AUSTPAC to run its financial applications—essentially for processing and transmitting tax‑related data over the network.",
+    "grounded": "The Australian Tax Office used AUSTPAC for financial applications. [1]"
+  },
+  {
+    "question": "Which articles state that powers stay with member states unless they've been conferred?",
+    "gold": [
+      "TEU articles 4 and 5",
+      "TEU articles 4 and 5",
+      "TEU articles 4 and 5",
+      "TEU articles 4 and 5"
+    ],
+    "naive": "The Treaty on European Union (TEU) specifies that powers remain with the member states unless they have been conferred to the Union in **Articles 4 and 5**.",
+    "grounded": "The TEU articles that state that powers remain with the member states unless they have been conferred are Articles 4 and 5. [1]"
+  },
+  {
+    "question": "What was the first Internet2 Network created with NLR?",
+    "gold": [],
+    "naive": "The first Internet2 Network created in partnership with the National LambdaRail (NLR) was **Abilene**.",
+    "grounded": "The first Internet2 Network created with NLR was called **Abilene**【1】."
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "dataset": "rajpurkar/squad_v2 (validation)",
+  "passages": 500,
+  "questions": 500,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "results": [
+    {
+      "chunk_size": 200,
+      "chunk_overlap": 30,
+      "chunks": 2968,
+      "avg_chunk_chars": 139,
+      "context_chars@3": 417,
+      "answer_hit@1": 0.662,
+      "answer_hit@3": 0.846,
+      "answer_hit@5": 0.9,
+      "doc_hit@1": 0.732,
+      "doc_hit@3": 0.898,
+      "doc_hit@5": 0.942,
+      "mrr": 0.7558,
+      "seconds": 21.3
+    },
+    {
+      "chunk_size": 300,
+      "chunk_overlap": 45,
+      "chunks": 1945,
+      "avg_chunk_chars": 207,
+      "context_chars@3": 621,
+      "answer_hit@1": 0.718,
+      "answer_hit@3": 0.9,
+      "answer_hit@5": 0.932,
+      "doc_hit@1": 0.752,
+      "doc_hit@3": 0.914,
+      "doc_hit@5": 0.944,
+      "mrr": 0.8092,
+      "seconds": 20.0
+    },
+    {
+      "chunk_size": 500,
+      "chunk_overlap": 75,
+      "chunks": 1184,
+      "avg_chunk_chars": 339,
+      "context_chars@3": 1016,
+      "answer_hit@1": 0.726,
+      "answer_hit@3": 0.888,
+      "answer_hit@5": 0.926,
+      "doc_hit@1": 0.736,
+      "doc_hit@3": 0.874,
+      "doc_hit@5": 0.92,
+      "mrr": 0.8061,
+      "seconds": 20.2
+    },
+    {
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "chunks": 715,
+      "avg_chunk_chars": 562,
+      "context_chars@3": 1686,
+      "answer_hit@1": 0.696,
+      "answer_hit@3": 0.864,
+      "answer_hit@5": 0.914,
+      "doc_hit@1": 0.68,
+      "doc_hit@3": 0.844,
+      "doc_hit@5": 0.902,
+      "mrr": 0.7832,
+      "seconds": 20.8
+    }
+  ]
+}

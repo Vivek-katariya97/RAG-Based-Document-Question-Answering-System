@@ -43,7 +43,31 @@ flowchart LR
 
 Both scripts use [SQuAD v2](https://huggingface.co/datasets/rajpurkar/squad_v2): **500 Wikipedia passages** are indexed, and questions are asked against the whole index.
 
-<!-- RESULTS -->
+### Retrieval: which chunk size finds the answer?
+
+500 questions, one per passage. A hit means a retrieved chunk contains the correct answer text.
+
+| Chunk size / overlap | Chunks | Hit@1 | Hit@3 | Hit@5 | MRR | Context chars sent (k=3) |
+|---|---|---|---|---|---|---|
+| 200 / 30 | 2968 | 66.2% | 84.6% | 90.0% | 0.756 | 417 |
+| **300 / 45 (default)** | 1945 | 71.8% | **90.0%** | **93.2%** | **0.809** | 621 |
+| 500 / 75 | 1184 | **72.6%** | 88.8% | 92.6% | 0.806 | 1016 |
+| 800 / 120 | 715 | 69.6% | 86.4% | 91.4% | 0.783 | 1686 |
+
+300 and 500 characters score almost the same, but 300 sends about 40% less text to the LLM, so it is the default.
+
+### Answers: does grounding reduce hallucination?
+
+40 questions, half of them unanswerable from their passage. The baseline uses the same index and LLM with a plain "answer using the context" prompt and no relevance gate.
+
+| System | Unanswerable: answered anyway | Answerable: correct | Answerable: wrongly refused |
+|---|---|---|---|
+| Plain prompt | 85% (17/20) | 75% (15/20) | 5% (1/20) |
+| **Grounded pipeline** | **35% (7/20)** | 60% (12/20) | 25% (5/20) |
+
+The grounded pipeline answered far fewer questions it should have refused, but it is also more cautious: it refused 5 questions that had an answer. That trade-off suits document Q&A, where a wrong answer costs more than "I don't know".
+
+This is a small sample (20 questions of each kind), so treat it as an indication, not a precise benchmark. Scoring is automatic: exact answer matching and refusal phrases. Every raw answer is in [`eval/answer_records_results.json`](eval/answer_records_results.json).
 
 Reproduce with:
 
@@ -134,6 +158,7 @@ The tests use a small keyword-based embedding and a fake LLM, so they run in abo
 - Refusal detection relies on the model using the exact "I don't know" sentence it is told to use.
 
 ## Roadmap
+- [ ] Reduce wrong refusals (tune the relevance threshold and prompt on a larger question set)
 - [ ] Hybrid search (BM25 + vectors) and a cross-encoder reranker
 - [ ] Persist the FAISS index to disk between sessions
 - [ ] OCR for scanned PDFs
